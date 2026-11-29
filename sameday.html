@@ -107,7 +107,7 @@ summary::-webkit-details-marker{display:none}
 <section style="background: #121212; color: #F4F4F1; overflow: hidden">
 <div class="hero-grid" style="max-width: 1180px; margin: 0 auto; padding: clamp(32px, 5vw, 72px) 20px clamp(48px, 6vw, 88px)">
 <div class="hero-a" style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
-<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: rgba(255, 176, 32, 0.12); border: 1px solid rgba(255, 176, 32, 0.45); border-radius: 14px; padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(11px, 2.9vw, 12px); line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: #FFB020"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FFB020; box-shadow: 0 0 0 4px rgba(255, 176, 32, 0.25)"></span><span><span style="white-space: nowrap">2-Week Live Bootcamp ·</span> <span style="white-space: nowrap">Starts in <span data-cd="dn">00</span> Days</span></span></div>
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: rgba(255, 176, 32, 0.12); border: 1px solid rgba(255, 176, 32, 0.45); border-radius: 14px; padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(11px, 2.9vw, 12px); line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; color: #FFB020"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FFB020; box-shadow: 0 0 0 4px rgba(255, 176, 32, 0.25)"></span><span><span style="white-space: nowrap">2-Week Live Bootcamp ·</span> <span style="white-space: nowrap">Starts in <span data-cs="dn">00</span> Days</span></span></div>
 <h1 class="hero-h1" style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 108%; font-size: clamp(38px, 4vw, 56px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance"><span class="h1l">Double Your Sales</span> <span class="h1l">Without Booking</span> <span class="h1l">More&nbsp;Calls</span><span style="display: block; margin-top: 0.3em; font-size: 0.6em; line-height: 1.2; white-space: nowrap">(In As Few As <span style="display: inline-block; white-space: nowrap; background: #FFB020; color: #121212; padding: 0.02em 0.22em 0.06em; margin-left: 0.05em; border-radius: 0.14em; transform: rotate(-2deg); box-shadow: 0 8px 24px rgba(255, 176, 32, 0.35)">15 Days</span>)</span></h1>
 </div>
 <div class="hero-img" style="min-width: 0; position: relative">
@@ -849,10 +849,11 @@ summary::-webkit-details-marker{display:none}
 </footer>
 <script>
 (function(){
-  var START=new Date('2026-12-02T15:00:00-05:00').getTime(), PRICE=1300;
+  var START=new Date('2026-11-29T17:00:00-05:00').getTime(), BOOT=new Date('2026-12-02T15:00:00-05:00').getTime(), PRICE=1300;
   function pad(x){return String(x).padStart(2,'0')}
   function tick(){var d=Math.max(0,START-Date.now()),v={dn:String(Math.floor(d/864e5)),d:pad(Math.floor(d/864e5)),h:pad(Math.floor(d/36e5)%24),m:pad(Math.floor(d/6e4)%60),s:pad(Math.floor(d/1e3)%60)};
-    document.querySelectorAll('[data-cd]').forEach(function(el){el.textContent=v[el.dataset.cd]})}
+    document.querySelectorAll('[data-cd]').forEach(function(el){el.textContent=v[el.dataset.cd]});
+    var b=Math.max(0,BOOT-Date.now());document.querySelectorAll('[data-cs]').forEach(function(el){el.textContent=String(Math.floor(b/864e5))})}
   tick(); setInterval(tick,1000);
   // calculator
   var n=1, inp=document.getElementById('calc-comm');
