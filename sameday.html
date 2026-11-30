@@ -849,7 +849,7 @@ summary::-webkit-details-marker{display:none}
 </footer>
 <script>
 (function(){
-  var START=new Date('2026-11-29T17:00:00-05:00').getTime(), BOOT=new Date('2026-12-02T15:00:00-05:00').getTime(), PRICE=1300;
+  var START=new Date('2026-12-01T23:59:59-05:00').getTime(), BOOT=new Date('2026-12-02T15:00:00-05:00').getTime(), PRICE=1300;
   function pad(x){return String(x).padStart(2,'0')}
   function tick(){var d=Math.max(0,START-Date.now()),v={dn:String(Math.floor(d/864e5)),d:pad(Math.floor(d/864e5)),h:pad(Math.floor(d/36e5)%24),m:pad(Math.floor(d/6e4)%60),s:pad(Math.floor(d/1e3)%60)};
     document.querySelectorAll('[data-cd]').forEach(function(el){el.textContent=v[el.dataset.cd]});
