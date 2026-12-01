@@ -58,6 +58,15 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
 .notes{font-size:13px;color:var(--muted);margin-top:28px}
 .op-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .op-kpis .kpi{cursor:default}
+.ctl{display:flex;gap:8px;margin:0 0 10px}
+.ctl button{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#F4F4F1;color:var(--ink);cursor:pointer}
+.ctl button:hover{background:#ECECE6}
+button.cc{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:4px 2px;cursor:pointer;text-align:left}
+button.cc:hover{text-decoration:underline}
+button.cc .car{display:inline-block;width:1em;color:var(--muted)}
+tr.buyers>td{background:#FAFAF7;padding:4px 12px 14px 28px}
+table.sub{font-size:14px}
+table.sub th{font-size:12px}
 .loading{color:var(--muted);padding:40px 0;text-align:center}
 @media (max-width:760px){
   .funnel{grid-template-columns:1fr}
@@ -87,7 +96,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
 </main>
 <script>
 (function(){
-  var state={data:null,selected:'visits',days:30};
+  var state={data:null,selected:'visits',days:30,open:{}};
   function $(id){return document.getElementById(id)}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function fmt(n){return Number(n||0).toLocaleString('en-US')}
@@ -127,6 +136,23 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
     return h+'</tbody></table>';
   }
 
+  function whenLabel(iso){try{return new Date(iso).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}catch(e){return iso}}
+  function couponTable(p){
+    var rows=p.byCoupon;
+    if(!rows.length)return '<table><tbody><tr><td style="color:#5A5A55">Nothing in this range yet.</td></tr></tbody></table>';
+    var h='<div class="ctl"><button type="button" class="ghost" data-expand="all">Expand all</button><button type="button" class="ghost" data-expand="none">Collapse all</button></div>';
+    h+='<table class="coupons"><thead><tr><th>Coupon code</th><th class="n">Purchases</th><th class="n">Revenue</th><th style="width:28%">Share</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var open=!!state.open[r.code],share=p.total>0?r.count/p.total*100:0;
+      h+='<tr><td><button type="button" class="cc" data-code="'+esc(r.code)+'" aria-expanded="'+open+'"><span class="car">'+(open?'▾':'▸')+'</span> '+esc(r.code)+'</button></td><td class="n">'+fmt(r.count)+'</td><td class="n">'+money(r.revenue,p.currency)+'</td><td><div class="meter"><i style="width:'+share+'%"></i></div></td></tr>';
+      if(open){
+        h+='<tr class="buyers"><td colspan="4"><table class="sub"><thead><tr><th>Email</th><th>Date of purchase</th></tr></thead><tbody>';
+        (r.buyers||[]).forEach(function(b){h+='<tr><td>'+(b.email?esc(b.email):'<span style="color:#5A5A55">(no email)</span>')+'</td><td>'+esc(whenLabel(b.at))+'</td></tr>'});
+        h+='</tbody></table></td></tr>';
+      }
+    });
+    return h+'</tbody></table>';
+  }
   function kpi(id,label,val,sub,unavailable){
     return '<button type="button" class="kpi" data-k="'+id+'" aria-pressed="'+(state.selected===id)+'"><div class="lbl">'+label+'</div><div class="val">'+(unavailable?'—':val)+'</div><div class="sub">'+esc(unavailable?'Not available — see the notice above':sub)+'</div></button>';
   }
@@ -163,8 +189,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
       else{
         h+='<h3>Purchases by day</h3>'+bars(p.byDay,'value')+dailyTable(p.byDay,[{key:'value',label:'Purchases',fmt:fmt},{key:'revenue',label:'Revenue',fmt:function(x){return money(x,p.currency)}}]);
         h+='<h3>By coupon code</h3>';
-        var cr=p.byCoupon.map(function(x){return {name:x.code,value:x.count,revenue:x.revenue}});
-        h+=shareTable(cr,'name','value',p.total,null,{head:'Coupon code',valHead:'Purchases',revKey:'revenue',currency:p.currency});
+        h+=couponTable(p);
         h+='<h3>By page</h3>'+shareTable(p.byPage,'page','value',p.total,pageLabel,{head:'Page',valHead:'Purchases',revKey:'revenue',currency:p.currency});
         var map=d.pageByCoupon||{},parts=[];for(var code in map){parts.push(code+' → '+map[code])}
         h+='<p class="hint">Stripe checkout happens off-site, so purchases are assigned to a page by coupon code ('+esc(parts.join(', '))+'). Purchases with any other code or no code count toward / (main).</p>';
@@ -205,6 +230,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
     }).then(function(d){if(d){state.data=d;render()}}).catch(function(e){fail('Could not load the dashboard. '+e.message)});
   }
   document.addEventListener('click',function(e){
+    var cc=e.target.closest&&e.target.closest('button.cc[data-code]');
+    if(cc&&state.data){var k=cc.getAttribute('data-code');state.open[k]=!state.open[k];renderDetail(state.data);return}
+    var ex=e.target.closest&&e.target.closest('button[data-expand]');
+    if(ex&&state.data){var all=ex.getAttribute('data-expand')==='all';state.open={};if(all){state.data.funnel.purchases.byCoupon.forEach(function(r){state.open[r.code]=true})}renderDetail(state.data);return}
     var b=e.target.closest&&e.target.closest('.kpi[data-k]');
     if(b&&state.data){state.selected=b.getAttribute('data-k');renderFunnel(state.data);renderDetail(state.data)}
   });
