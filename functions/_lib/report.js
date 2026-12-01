@@ -204,8 +204,11 @@ async function loadStripe({ stripe, from, errors, notes }) {
       if (code) break;
     }
     if (!code) code = discountAmount > 0 ? '(code unknown)' : 'No code';
+    const email = String((s.customer_details && s.customer_details.email) || s.customer_email || '').trim().toLowerCase();
     purchases.push({
       day: dayKey(s.created * 1000, TZ),
+      at: new Date(s.created * 1000).toISOString(),
+      email,
       amount: num(s.amount_total) / 100,
       currency: String(s.currency || 'usd').toUpperCase(),
       code: /^(No code|\(code unknown\))$/.test(code) ? code : String(code).toUpperCase(),
@@ -282,8 +285,8 @@ export async function buildDashboard(env, daysCount, opts = {}) {
       addTo(byDay, p.day, 1);
       addTo(revDay, p.day, p.amount);
       revenue += p.amount;
-      const c = byCoupon.get(p.code) || { code: p.code, count: 0, revenue: 0 };
-      c.count += 1; c.revenue += p.amount; byCoupon.set(p.code, c);
+      const c = byCoupon.get(p.code) || { code: p.code, count: 0, revenue: 0, buyers: [] };
+      c.count += 1; c.revenue += p.amount; c.buyers.push({ email: p.email, at: p.at }); byCoupon.set(p.code, c);
       const page = PAGE_BY_COUPON[p.code] || '/';
       const pg = byPage.get(page); pg.value += 1; pg.revenue += p.amount;
     }
@@ -293,7 +296,7 @@ export async function buildDashboard(env, daysCount, opts = {}) {
       currency,
       byDay: days.map((date) => ({ date, value: byDay.get(date) || 0, revenue: revDay.get(date) || 0 })),
       byPage: FUNNEL_PAGES.map((page) => ({ page, value: byPage.get(page).value, revenue: byPage.get(page).revenue })),
-      byCoupon: [...byCoupon.values()].sort((a, b) => b.count - a.count),
+      byCoupon: [...byCoupon.values()].map((c) => ({ ...c, buyers: c.buyers.sort((a, b) => (a.at < b.at ? 1 : -1)) })).sort((a, b) => b.count - a.count),
     };
   }
 
