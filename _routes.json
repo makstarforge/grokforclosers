@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/index.html",
+    "/waitlist",
+    "/waitlist.html",
+    "/waitlist/",
+    "/replay",
+    "/partner",
+    "/partner.html",
+    "/partner/*",
+    "/sameday",
+    "/sameday.html",
+    "/sameday/*",
+    "/blackfriday",
+    "/blackfriday.html",
+    "/blackfriday/*",
+    "/cybermonday",
+    "/cybermonday.html",
+    "/cybermonday/*",
+    "/steckler",
+    "/steckler.html",
+    "/steckler/*",
+    "/serialsales",
+    "/serialsales.html",
+    "/serialsales/*",
+    "/dashboard/*",
+    "/api/*",
+    "/functions/*"
+  ],
+  "exclude": []
+}
