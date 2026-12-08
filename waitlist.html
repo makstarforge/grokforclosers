@@ -407,6 +407,7 @@ document.querySelectorAll('[data-signup]').forEach(function (form) {
       e.preventDefault(); e.stopImmediatePropagation();
       msg.textContent = 'Please enter a valid email address.'; msg.classList.add('err'); form.email_address.focus(); return;
     }
+    try { sessionStorage.setItem('gfc_wl_email', email); localStorage.setItem('gfc_wl_email', email); } catch (err) {} /* handed to the survey on the confirmation page */
     try { if (window.fathom && window.fathom.trackEvent) window.fathom.trackEvent('Waitlist signup submit: ' + (form.getAttribute('data-slot') === 'bottom' ? 'Bottom form' : 'Hero form')); } catch (err) {}
     btn.disabled = true; btn.textContent = 'Sending…';
     timer = setTimeout(reset, 20000); /* safety net: never leave the button stuck */
