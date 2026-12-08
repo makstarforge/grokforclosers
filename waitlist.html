@@ -58,17 +58,27 @@ a{color:inherit}
 @media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s ease,transform .15s ease}.btn:hover{transform:translateY(-1px)}}
 
 /* hero */
-.hero{padding-bottom:clamp(44px,6vw,84px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center;padding-top:clamp(10px,3vw,28px)}
-@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px}}
-h1{margin:20px 0 0;font-weight:900;font-stretch:108%;font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
-.desc{margin:20px 0 0;font-size:clamp(18px,1.7vw,21px);color:var(--on-dark);max-width:640px}
-.closed-msg{margin:20px 0 26px;font-size:clamp(18px,1.7vw,21px);font-weight:700;color:var(--paper);max-width:640px;border-left:4px solid var(--amber);padding-left:16px}
-.portrait{position:relative;max-width:380px;margin:0 auto;width:100%}
-.portrait::before{content:"";position:absolute;inset:8% -4% -4% 8%;border-radius:28px;background:var(--amber);opacity:.9}
-.portrait img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;border:3px solid var(--ink)}
-.portrait figcaption{position:relative;margin-top:34px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2)}
-@media (max-width:899px){.hero-grid>div:first-child{text-align:center}.desc,.closed-msg{margin-left:auto;margin-right:auto}.closed-msg{text-align:left}.signup{margin:0 auto}.signup .fine{text-align:center}}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:0 0 clamp(22px,3vw,34px)}
+.hero .wrap{width:100%;max-width:1240px;flex:1;display:flex;flex-direction:column}
+.hero-brand{text-align:center;font-family:var(--body);font-weight:500;font-size:clamp(17px,1.6vw,20px);letter-spacing:.06em;text-transform:uppercase;color:#D9D9D4;padding:clamp(16px,2.4vw,26px) 0 clamp(14px,2vw,22px)}
+.hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,34px);align-items:stretch}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,2.6vw,40px)}}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.eyebrow-amber{font-family:var(--body);font-weight:600;font-size:clamp(14px,1.45vw,18px);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+h1{margin:clamp(14px,1.8vw,20px) 0 0;font-weight:900;font-stretch:106%;font-size:clamp(34px,4.6vw,60px);line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+.hero-sub{margin:clamp(14px,1.8vw,22px) 0 0;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.3vw,30px);line-height:1.2;letter-spacing:-.01em;color:var(--paper);text-wrap:balance}
+.hero-desc{margin:clamp(12px,1.4vw,18px) 0 clamp(20px,2.4vw,30px);font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:var(--on-dark);max-width:640px}
+.hero .signup{max-width:none;gap:12px}
+.hero .signup .row{flex-direction:column;flex-wrap:nowrap;gap:12px}
+.hero .signup input[type=email]{flex:none;width:100%;background:#FFFFFF;color:var(--ink);border:0;border-radius:12px;min-height:clamp(54px,5vw,66px);font-size:clamp(17px,1.5vw,19px);padding:14px 18px}
+.hero .signup input::placeholder{color:#77776F}
+.hero .signup input:focus{outline:3px solid var(--amber);outline-offset:2px}
+.hero .btn{flex:none;width:100%;border-radius:12px;min-height:clamp(58px,5.6vw,72px);font-size:clamp(19px,1.8vw,23px)}
+.hero .form-msg{margin:0}
+.portrait-card{margin:0;position:relative;min-height:340px;border-radius:20px;overflow:hidden;background:#252525}
+.portrait-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+@media (max-width:899px){.portrait-card{min-height:0;aspect-ratio:1/1;max-height:520px}}
+.hero-foot{margin-top:clamp(22px,3vw,34px);border-top:1px solid #34342F;padding-top:clamp(16px,2.2vw,24px);text-align:center;font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--on-dark)}
 /* sections */
 section.pad{padding:clamp(52px,7vw,96px) 0}
 .eyebrow{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A5A00;margin-bottom:12px}
@@ -111,31 +121,31 @@ h2{font-weight:900;font-stretch:108%;font-size:clamp(28px,4vw,46px);line-height:
 <main id="main">
 <header class="dark hero">
   <div class="wrap">
-    <div class="topbar"><div class="brand">Grok For Closers</div></div>
+    <div class="hero-brand">Grok For Closers</div>
     <div class="hero-grid">
-      <div>
-        <span class="badge"><i aria-hidden="true"></i>ENROLLMENT CURRENTLY CLOSED</span>
-        <h1>Double Your Sales Without Booking More Calls.</h1>
-        <p class="desc">Grok for Closers is a live, 2-week bootcamp where you build your own AI sales team to find, follow up with, and close the deals hiding in your pipeline.</p>
-        <p class="closed-msg">Enrollment is currently closed. Join the waitlist to be the first to know when we open our next cohort.</p>
+      <div class="hero-copy">
+        <div class="eyebrow-amber">ENROLLMENT CURRENTLY CLOSED</div>
+        <h1>Join The Grok For Closers Waitlist.</h1>
+        <p class="hero-sub">Double your sales without booking more calls.</p>
+        <p class="hero-desc">A live, hands-on bootcamp where you'll learn how to build your own AI sales team, even if you've never built an AI Bot before.</p>
         <div id="waitlist-hero">
     <form class="signup seva-form formkit-form" data-signup="" data-slot="hero" action="https://app.kit.com/forms/10302218/subscriptions" method="post" data-sv-form="10302218" data-uid="fe64fe58cc" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;redirect&quot;,&quot;success_message&quot;:&quot;You&#39;re on the waitlist!&quot;,&quot;redirect_url&quot;:&quot;https://grokforclosers.com/waitlist-confirmed&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:true,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800" novalidate="">
       <div class="row" data-element="fields">
         <label class="sr" for="wl-hero-email">Email address</label>
-        <input id="wl-hero-email" type="email" name="email_address" placeholder="Your best email" autocomplete="email" required="" aria-describedby="wl-hero-msg">
+        <input id="wl-hero-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required="" aria-describedby="wl-hero-msg">
         <button class="btn" type="submit" data-element="submit">Join The Waitlist</button>
       </div>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
       <p class="form-msg" id="wl-hero-msg" role="status" aria-live="polite"></p>
-      <p class="fine">Get early access to the next enrollment window.</p>
+
     </form>
         </div>
       </div>
-      <figure class="portrait">
+      <figure class="portrait-card">
         <img src="assets/tristan.jpg" width="512" height="512" alt="Tristan Workman, founder of Grok for Closers">
-        <figcaption>Tristan Workman</figcaption>
       </figure>
     </div>
+    <p class="hero-foot">Get early access to our next cohort, exclusive AI sales training, and weekly editions of Sell With AI while you wait.</p>
   </div>
 </header>
 
@@ -203,6 +213,7 @@ h2{font-weight:900;font-stretch:108%;font-size:clamp(28px,4vw,46px);line-height:
       </div>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
       <p class="form-msg" id="wl-bottom-msg" role="status" aria-live="polite"></p>
+
       <p class="fine">Get early access to the next enrollment window.</p>
     </form>
     </div>
