@@ -52,13 +52,14 @@ a{color:inherit}
 .stage{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;background:var(--ink)}
 .hero{flex:none;padding:0 0 clamp(10px,1.8vw,18px);text-align:center}
 .topbar{justify-content:center;text-align:center;padding:clamp(10px,1.6vw,16px) 0 clamp(8px,1.4vw,14px)}
-.ok{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,18px);text-align:left}
-.check{flex:none;width:clamp(44px,4.4vw,56px);height:clamp(44px,4.4vw,56px);border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,176,32,.2)}
+.ok{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1vw,10px);text-align:center}
+.ok-text{max-width:900px;margin:0 auto}
+.check{flex:none;width:clamp(36px,3.4vw,44px);height:clamp(36px,3.4vw,44px);border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,176,32,.2)}
 h1{font-weight:900;font-stretch:108%;font-size:clamp(26px,3.6vw,42px);line-height:1.05;letter-spacing:-.025em}
 .desc{margin:6px 0 0;font-size:clamp(14.5px,1.35vw,17px);line-height:1.4;color:var(--on-dark)}
 .ask{margin:10px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(17px,1.9vw,22px);line-height:1.2;color:var(--amber)}
 .why{margin:4px 0 0;font-size:clamp(13.5px,1.25vw,16px);line-height:1.4;color:var(--on-dark-2)}
-@media (max-width:599px){.ok{gap:12px}.hero .brand{font-size:18px}}
+@media (max-width:599px){.ok{gap:6px}.hero .brand{font-size:18px}}
 .survey-wrap{flex:1 1 auto;min-height:0;display:flex;padding:0 clamp(10px,2vw,20px) clamp(10px,2vw,20px)}
 .survey{flex:1;width:100%;max-width:720px;margin:0 auto;min-height:0;background:#121212;border:1px solid #2A2A28;border-radius:clamp(12px,1.6vw,18px);overflow:hidden}
 .survey>div,.survey>div>*,.survey iframe{width:100%!important;height:100%!important;border:0;display:block}
@@ -72,7 +73,7 @@ h1{font-weight:900;font-stretch:108%;font-size:clamp(26px,3.6vw,42px);line-heigh
   <div class="wrap">
     <div class="topbar"><div class="brand">Grok For Closers</div></div>
     <div class="ok">
-      <div class="check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="check" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div class="ok-text">
         <h1>You're On The Waitlist.</h1>
         <p class="desc">You'll be among the first to know when we open enrollment.</p>
