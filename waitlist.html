@@ -58,26 +58,38 @@ a{color:inherit}
 @media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s ease,transform .15s ease}.btn:hover{transform:translateY(-1px)}}
 
 /* ---------- hero ---------- */
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:0 0 clamp(22px,3vw,34px)}
-.hero .wrap{width:100%;max-width:1240px;flex:1;display:flex;flex-direction:column}
-.hero-brand{text-align:center;font-family:var(--body);font-weight:500;font-size:clamp(17px,1.6vw,20px);letter-spacing:.06em;text-transform:uppercase;color:#D9D9D4;padding:clamp(16px,2.4vw,26px) 0 clamp(14px,2vw,22px)}
-.hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,34px);align-items:center}
-@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,3.4vw,56px)}}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:6px 0}
-.eyebrow-amber{font-family:var(--body);font-weight:600;font-size:clamp(14px,1.45vw,18px);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
-h1{margin:clamp(14px,1.8vw,20px) 0 0;font-weight:900;font-stretch:106%;font-size:clamp(34px,4.6vw,60px);line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
-.hero-desc{margin:clamp(16px,2vw,24px) 0 clamp(22px,2.6vw,32px);font-size:clamp(19px,1.9vw,24px);line-height:1.45;color:var(--on-dark);max-width:640px}
-.hero-desc .pop{font-family:var(--display);font-weight:900;color:var(--amber);letter-spacing:-.01em}
+.topbar-sticky{position:sticky;top:0;z-index:40;background:#121212;color:#F4F4F1;border-bottom:1px solid #2A2A28}
+.topbar-sticky .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tb-logo{font-family:var(--display);font-weight:900;font-stretch:112%;font-size:20px;letter-spacing:-.01em}
+.tb-logo span{color:var(--amber)}
+.tb-btn{flex:none;background:var(--amber);color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:12px 16px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.tb-btn:hover{color:var(--ink);filter:brightness(1.06)}
+.hero{overflow:hidden}
+.hero-grid{max-width:1180px;margin:0 auto;padding:clamp(32px,5vw,72px) 20px clamp(48px,6vw,88px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.hero-a{display:flex;flex-direction:column;gap:20px;min-width:0}
+.hero-img{min-width:0;position:relative}
+.hero-img .glow{position:absolute;inset:8% 2%;background:radial-gradient(closest-side,rgba(255,176,32,.28),rgba(255,176,32,0) 72%);filter:blur(12px)}
+.hero-img img{position:relative;width:100%;height:auto;display:block}
+.hero-b{display:flex;flex-direction:column;gap:16px;max-width:480px;min-width:0;width:100%}
+.hero-pill{align-self:flex-start;display:flex;align-items:center;gap:10px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);border-radius:14px;padding:8px 14px;font-family:var(--mono);font-weight:700;font-size:clamp(11px,2.9vw,12px);line-height:1.35;letter-spacing:.04em;text-transform:uppercase;color:var(--amber)}
+.hero-pill i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,176,32,.25)}
+.hero-pill .nw{white-space:nowrap}
+.hero .hero-h1{margin:0;font-family:var(--display);font-weight:900;font-stretch:108%;font-size:clamp(38px,4vw,56px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hero-h1 .sub{display:block;margin-top:.3em;font-size:.6em;line-height:1.2;white-space:nowrap}
+.hero-h1 .days{display:inline-block;white-space:nowrap;background:var(--amber);color:var(--ink);padding:.02em .22em .06em;margin-left:.05em;border-radius:.14em;transform:rotate(-2deg);box-shadow:0 8px 24px rgba(255,176,32,.35)}
+.hero-guar{display:flex;align-items:flex-start;gap:10px;font-size:16px;line-height:1.45;color:#E4E4DF}
+.hero-guar svg{flex:none;margin-top:1px}
 .hero .signup{max-width:none;gap:12px}
 .hero .signup .row{flex-direction:column;flex-wrap:nowrap;gap:12px}
-.hero .signup input[type=email]{flex:none;width:100%;background:#FFFFFF;color:var(--ink);border:0;border-radius:12px;min-height:clamp(54px,5vw,66px);font-size:clamp(17px,1.5vw,19px);padding:14px 18px}
+.hero .signup input[type=email]{flex:none;width:100%;background:#FFFFFF;color:var(--ink);border:0;border-radius:10px;min-height:60px;font-size:18px;padding:14px 18px}
 .hero .signup input::placeholder{color:#77776F}
 .hero .signup input:focus{outline:3px solid var(--amber);outline-offset:2px}
-.hero .btn{flex:none;width:100%;border-radius:12px;min-height:clamp(58px,5.6vw,72px);font-size:clamp(19px,1.8vw,23px)}
+.hero .btn{flex:none;width:100%;border-radius:10px;min-height:60px;font-size:20px;padding:20px 24px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(255,176,32,.25)}
 .hero .form-msg{margin:0}
-.proof-card{margin:0;border-radius:20px;overflow:hidden;background:#000;border:1px solid #34342F;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.proof-card img{display:block;width:100%;height:auto}
-.hero-foot{margin-top:clamp(22px,3vw,34px);border-top:1px solid #34342F;padding-top:clamp(16px,2.2vw,24px);text-align:center;font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--on-dark)}
+.hero-note{margin:0;text-align:center;font-size:15px;line-height:1.5;color:#A3A39E}
+@media (max-width:599px){.hero .hero-h1{font-size:min(8.4vw,38px)}.hero-h1 .sub{white-space:normal}.hero-h1 .h1l{display:block}}
+@media (max-width:899px){.hero-a,.hero-b{align-items:center;text-align:center;margin-inline:auto}.hero-a>*{align-self:center!important}.hero-guar{justify-content:center;text-align:left}}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:48px;row-gap:28px}.hero-a{grid-column:1;grid-row:1;align-self:end}.hero-img{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:54px}.hero-b{grid-column:1;grid-row:2;align-self:start}}
 /* ---------- shared ---------- */
 .eyebrow{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A5A00;margin-bottom:12px}
 h2{font-weight:900;font-stretch:108%;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
@@ -151,34 +163,40 @@ h2{font-weight:900;font-stretch:108%;font-size:clamp(28px,4vw,46px);line-height:
 <body>
 <a class="skip" href="#waitlist-hero">Skip to the waitlist form</a>
 <main id="main">
-<header class="dark hero">
-  <div class="wrap">
-    <div class="hero-brand">Grok For Closers</div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow-amber">ENROLLMENT CURRENTLY CLOSED</div>
-        <h1>Join The Grok For Closers Waitlist.</h1>
-        <p class="hero-desc">A live, hands-on bootcamp where you&rsquo;ll learn how to <span class="pop">double your sales without booking more calls.</span></p>
-        <div id="waitlist-hero">
+<header class="topbar-sticky">
+  <div class="in">
+    <div class="tb-logo">Grok For <span>Closers</span></div>
+    <a class="tb-btn" id="tb-join" href="#waitlist-hero">Join Waitlist</a>
+  </div>
+</header>
+<section class="dark hero">
+  <div class="hero-grid">
+    <div class="hero-a">
+      <div class="hero-pill"><i aria-hidden="true"></i><span><span class="nw">Live Bootcamp &middot;</span> <span class="nw">Enrollment Closed &middot;</span> <span class="nw">Join The Waitlist</span></span></div>
+      <h1 class="hero-h1"><span class="h1l">Double Your Sales</span> <span class="h1l">Without Booking</span> <span class="h1l">More&nbsp;Calls</span><span class="sub">(In As Few As <span class="days">15 Days</span>)</span></h1>
+    </div>
+    <div class="hero-img">
+      <div class="glow" aria-hidden="true"></div>
+      <img src="assets/proof-followup.png" width="751" height="434" alt="Tristan Workman's sales report: $1.65M from follow-up. Long-term follow-up $700,801 across 141 deals and same-week follow-up $944,703 across 154 deals, out of $3,148,498 total.">
+    </div>
+    <div class="hero-b">
+      <div class="hero-guar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5L16 9.5"></path></svg><span>If this bootcamp doesn&rsquo;t pay for itself within 90 days, we&rsquo;ll give you your money back.</span></div>
+      <div id="waitlist-hero">
     <form class="signup seva-form formkit-form" data-signup="" data-slot="hero" action="https://app.kit.com/forms/10302218/subscriptions" method="post" data-sv-form="10302218" data-uid="fe64fe58cc" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;redirect&quot;,&quot;success_message&quot;:&quot;You&#39;re on the waitlist!&quot;,&quot;redirect_url&quot;:&quot;https://grokforclosers.com/waitlist-confirmed&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:true,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800" novalidate="">
       <div class="row" data-element="fields">
         <label class="sr" for="wl-hero-email">Email address</label>
         <input id="wl-hero-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required="" aria-describedby="wl-hero-msg">
-        <button class="btn" type="submit" data-element="submit">Join The Waitlist</button>
+        <button class="btn" type="submit" data-element="submit">Join The Waitlist<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
       </div>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
       <p class="form-msg" id="wl-hero-msg" role="status" aria-live="polite"></p>
 
     </form>
         </div>
-      </div>
-      <figure class="proof-card">
-        <img src="assets/proof-followup.png" width="751" height="434" alt="Tristan Workman's sales report: $1.65M from follow-up. Long-term follow-up $700,801 across 141 deals and same-week follow-up $944,703 across 154 deals, out of $3,148,498 total.">
-      </figure>
+      <p class="hero-note">Unlock early access to our next cohort, and exclusive AI sales training while you wait.</p>
     </div>
-    <p class="hero-foot">Get early access to our next cohort, exclusive AI sales training, and weekly editions of Sell With AI while you wait.</p>
   </div>
-</header>
+</section>
 
 <section style="background: #FFFFFF; color: #121212">
 <div style="max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) 20px">
@@ -373,8 +391,8 @@ h2{font-weight:900;font-stretch:108%;font-size:clamp(28px,4vw,46px);line-height:
    If Kit's script is blocked or fails to load, the browser posts the form to Kit's address as a normal form. */
 document.querySelectorAll('[data-signup]').forEach(function (form) {
   var msg = form.querySelector('.form-msg'), btn = form.querySelector('button');
-  var errs = form.querySelector('[data-element="errors"]'), idleText = btn.textContent, timer = null;
-  function reset() { clearTimeout(timer); btn.disabled = false; btn.textContent = idleText; }
+  var errs = form.querySelector('[data-element="errors"]'), idleText = btn.innerHTML, timer = null;
+  function reset() { clearTimeout(timer); btn.disabled = false; btn.innerHTML = idleText; }
   if (errs && window.MutationObserver) {
     new MutationObserver(function () { if (errs.textContent.trim()) reset(); }).observe(errs, { childList: true, characterData: true, subtree: true });
   }
@@ -391,7 +409,7 @@ document.querySelectorAll('[data-signup]').forEach(function (form) {
   }, true);
 });
 window.addEventListener('pageshow', function () {
-  document.querySelectorAll('[data-signup] button').forEach(function (b) { b.disabled = false; b.textContent = 'Join The Waitlist'; });
+  document.querySelectorAll('[data-signup] button').forEach(function (b) { b.disabled = false; });
 });
 /* One event per load, so waitlist visits can be told apart from sales-page visits (both live at "/"). */
 window.addEventListener('load', function () {
@@ -421,6 +439,9 @@ window.addEventListener('load', function () {
     timer=setTimeout(function(){timer=null;check()},150);
   },{passive:true});
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('tb-join');if(!b)return;b.addEventListener('click',function(e){e.preventDefault();var f=document.getElementById('wl-hero-email');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{f.focus({preventScroll:true})}catch(x){f.focus()}},450)}try{if(window.fathom&&window.fathom.trackEvent)window.fathom.trackEvent('Waitlist header CTA click')}catch(x){}})})();
 </script>
 </body>
 </html>
