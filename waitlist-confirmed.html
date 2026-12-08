@@ -57,11 +57,9 @@ h1{font-weight:900;font-stretch:108%;font-size:clamp(34px,5.2vw,58px);line-heigh
 .vid .in{max-width:900px;margin:0 auto;padding:0 20px;text-align:center}
 .vid h2{font-weight:900;font-stretch:108%;font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
 .vid p{margin:14px auto 28px;max-width:640px;color:var(--text-2);font-size:clamp(17px,1.5vw,20px)}
-.frame{position:relative;width:100%;aspect-ratio:16/9;background:#121212;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(18,18,18,.18)}
-.frame button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#121212 url('assets/video-thumbnail.jpg') center/cover no-repeat}
-.frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,0) 40%,rgba(18,18,18,.55) 100%)}
-.frame .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(72px,9vw,108px);height:clamp(72px,9vw,108px);border-radius:50%;background:var(--amber);box-shadow:0 0 0 10px rgba(255,176,32,.25),0 14px 40px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.survey{width:100%;height:clamp(560px,82vh,780px);background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(18,18,18,.12)}
+.survey .btn{display:inline-flex;align-items:center;justify-content:center;margin:24px;text-decoration:none}
+@media (max-width:599px){.survey{height:clamp(600px,88vh,820px);border-radius:14px}}
 .close{padding:clamp(48px,7vw,88px) 0}
 .close .in{max-width:680px;margin:0 auto;padding:0 20px}
 .close h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em}
@@ -83,17 +81,9 @@ h1{font-weight:900;font-stretch:108%;font-size:clamp(34px,5.2vw,58px);line-heigh
 
 <section class="vid" aria-labelledby="vid-h">
   <div class="in">
-    <h2 id="vid-h">Want To See My AI Sales Bots In Action?</h2>
-    <p>Watch how I use AI to follow up with prospects, work my pipeline, and close more deals without taking more sales calls.</p>
-    <div class="frame">
-      <div id="video-thumb">
-        <button type="button" id="video-btn" aria-label="Play the video: my AI sales bots in action">
-          <span class="shade"></span>
-          <span class="play" aria-hidden="true"><svg width="38%" height="38%" viewBox="0 0 24 24" fill="#121212"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span>
-        </button>
-      </div>
-      <div id="video-player"></div>
-    </div>
+    <h2 id="vid-h">One Quick Step: Tell Me About Your Sales Business</h2>
+    <p>Answer a few quick questions so I know what you&rsquo;re selling and where you&rsquo;re struggling to close more deals.</p>
+    <div class="survey" id="survey" aria-live="polite"><noscript><a class="btn" href="https://form.typeform.com/to/q0M2ca1E" rel="noopener">Open the survey</a></noscript></div>
   </div>
 </section>
 
@@ -117,12 +107,33 @@ h1{font-weight:900;font-stretch:108%;font-size:clamp(34px,5.2vw,58px);line-heigh
   function track(n) { try { if (window.fathom && window.fathom.trackEvent) window.fathom.trackEvent(n); } catch (e) {} }
   // one event per load so signups that reach the confirmation page are counted on their own
   window.addEventListener('load', function () { track('Waitlist confirmed'); });
-  var b = document.getElementById('video-btn');
-  if (b) b.addEventListener('click', function () {
-    track('Waitlist confirmed: video play');
-    document.getElementById('video-thumb').style.display = 'none';
-    document.getElementById('video-player').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/WaBh04uRX-8?autoplay=1&rel=0" title="Tristan walks through the Grok for Closers AI Bots" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
-  });
+  window.gfcSurveySubmit = function () { track('Waitlist survey submitted'); };
+  // The email typed on the signup form is handed to the survey as the hidden field "email".
+  var email = '';
+  try {
+    var q = new URLSearchParams(location.search).get('email');
+    email = (q || sessionStorage.getItem('gfc_wl_email') || localStorage.getItem('gfc_wl_email') || '').trim();
+  } catch (e) {}
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = '';
+  var box = document.getElementById('survey');
+  if (box) {
+    var sc = document.createElement('script');
+    sc.src = 'https://embed.typeform.com/next/embed.js';
+    sc.async = true;
+    sc.onload = function () {
+      try {
+        box.textContent = '';
+        var opts = { container: box, opacity: 100, medium: 'snippet', onSubmit: window.gfcSurveySubmit, iframeProps: { title: 'Grok for Closers waitlist survey' } };
+        if (email) opts.hidden = { email: email };
+        window.tf.createWidget('q0M2ca1E', opts);
+        track('Waitlist confirmed: survey loaded' + (email ? ' (email passed)' : ' (no email)'));
+      } catch (e) {}
+    };
+    sc.onerror = function () {
+      box.innerHTML = '<a class="btn" href="https://form.typeform.com/to/q0M2ca1E" rel="noopener">Open the survey</a>';
+    };
+    document.body.appendChild(sc);
+  }
 })();
 </script>
 <script>
