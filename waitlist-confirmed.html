@@ -104,18 +104,17 @@ h1{font-weight:900;font-stretch:108%;font-size:clamp(26px,3.6vw,42px);line-heigh
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = '';
   var box = document.getElementById('survey');
   if (box) {
+    var w = document.createElement('div');
+    w.setAttribute('data-tf-live', '01M9BXZ1FXWDVEVDWK9WR7KVCD');
+    w.setAttribute('data-tf-on-submit', 'gfcSurveySubmit');
+    if (email) w.setAttribute('data-tf-hidden', 'email=' + email);
+    w.style.cssText = 'width:100%;height:100%';
+    box.textContent = '';
+    box.appendChild(w);
     var sc = document.createElement('script');
     sc.src = 'https://embed.typeform.com/next/embed.js';
     sc.async = true;
-    sc.onload = function () {
-      try {
-        box.textContent = '';
-        var opts = { container: box, opacity: 100, medium: 'snippet', onSubmit: window.gfcSurveySubmit, iframeProps: { title: 'Grok for Closers waitlist survey' } };
-        if (email) opts.hidden = { email: email };
-        window.tf.createWidget('q0M2ca1E', opts);
-        track('Waitlist confirmed: survey loaded' + (email ? ' (email passed)' : ' (no email)'));
-      } catch (e) {}
-    };
+    sc.onload = function () { track('Waitlist confirmed: survey loaded' + (email ? ' (email passed)' : ' (no email)')); };
     sc.onerror = function () {
       box.innerHTML = '<a class="btn" href="https://form.typeform.com/to/q0M2ca1E" rel="noopener">Open the survey</a>';
     };
