@@ -497,7 +497,11 @@ window.addEventListener('load', function () {
     var f = document.getElementById('wl-hero-email');
     if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (x) { f.focus(); } }, 450); }
   });
-  setTimeout(open, 2500);
+  /* shows after 1.5 seconds, or sooner if the visitor starts scrolling */
+  var fired = false, timer = setTimeout(go, 1500);
+  function go() { if (fired) return; fired = true; clearTimeout(timer); window.removeEventListener('scroll', onScroll); open(); }
+  function onScroll() { if ((window.pageYOffset || document.documentElement.scrollTop) > 60) go(); }
+  window.addEventListener('scroll', onScroll, { passive: true });
 })();
 </script>
 </body>
