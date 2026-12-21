@@ -87,6 +87,10 @@ h2 { font-weight: 900; font-stretch: 108%; font-size: clamp(28px, 4vw, 40px); li
 
 .pitch > p { margin: 0 0 18px; font-size: 18px; color: var(--text-2); }
 .pitch > p strong { color: var(--ink); }
+.bul { margin: -4px 0 20px; padding: 0; list-style: none; }
+.bul li { position: relative; padding: 6px 0 6px 28px; font-size: 18px; color: var(--text-2); }
+.bul li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 10px; height: 10px; background: var(--amber); border-radius: 2px; }
+.pitch > p strong.swoosh, .swoosh { font-weight: 800; color: var(--ink); background: linear-gradient(transparent 58%, var(--amber) 58%, var(--amber) 92%, transparent 92%); padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .pitch > .note { margin-top: 26px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 8px; background: var(--amber); color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 900; font-size: 20px; padding: 18px 28px; border-radius: 10px; min-height: 58px; box-shadow: 0 10px 30px rgba(255,176,32,.25); }
 .btn svg { flex: 0 0 auto; }
@@ -119,13 +123,18 @@ h2 { font-weight: 900; font-stretch: 108%; font-size: clamp(28px, 4vw, 40px); li
   <div class="wrap pitch">
     <div class="eyebrow">While you wait for your first lesson...</div>
     <h2>Curious How Else I Use AI To Close More Deals?</h2>
-    <p>The follow-up emails and AI prompts you're about to get are just one part of the sales system I used to become the #1 closer on my team.</p>
-    <p>Over the past few years, I've developed systems for getting more prospects to show up to sales calls, closing deals over email, and generating more commissions from the leads already sitting in my CRM.</p>
+    <p>The follow-up emails and AI prompts you're about to get are <strong class="swoosh">just one part</strong> of the sales system I used to become the #1 closer on my team.</p>
+    <p>Over the past few years, I've developed a system to:</p>
+    <ul class="bul">
+      <li>Close deals over email</li>
+      <li>Get more prospects to show up to sales calls</li>
+      <li>Generate more commissions from the leads already sitting in my CRM</li>
+    </ul>
     <p>I've since turned those systems into a team of AI bots that help me work my pipeline every day.</p>
     <p>And I created a 2-week live bootcamp called <strong>Grok for Closers</strong> to help other high-ticket closers put those same systems to work in their own sales roles.</p>
     <p>You get my AI bots, my prompts, my email templates, and my sales playbooks, plus my help getting everything up and running.</p>
     <p>If you're curious, you can check out the bootcamp below.</p>
-    <a class="btn" id="ty-cta" href="https://grokforclosers.com/"><span>Learn More About Grok for Closers</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn" id="ty-cta" href="https://grokforclosers.com/"><span>Click Here To Check out Grok For Closers</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p class="note">Either way, I'm excited to share my follow-up system with you over the next 5 days.</p>
     <div class="sign">
       <img src="assets/tristan.jpg" alt="Tristan Workman" width="72" height="72">
