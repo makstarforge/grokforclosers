@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in: The 1% Closer</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121212">
+<link rel="canonical" href="https://grokforclosers.com/ty">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121212'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='14' fill='%23FFB020' text-anchor='middle'%3E1%25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #121212; --paper: #F4F4F1; --amber: #FFB020; --line: #E2E2DC; --line-dark: #34342F; --text-2: #3A3A36; --muted: #5A5A55; --muted-2: #8A8A84; --on-dark: #D2D2CD; --on-dark-2: #B9B9B4; --display: 'Archivo',sans-serif; --body: 'Public Sans',sans-serif; --mono: 'JetBrains Mono',monospace; }
+
+* { box-sizing: border-box; }
+
+body { margin: 0px; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+img { display: block; max-width: 100%; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0px; }
+
+.wrap { max-width: 760px; margin: 0px auto; padding: 0px 24px; }
+
+.amber { color: var(--amber); }
+
+.hero { background: var(--ink); color: var(--paper); }
+
+.hero .wrap { max-width: 960px; padding-top: 28px; padding-bottom: 64px; }
+
+.brand { font-family: var(--display); font-weight: 900; font-stretch: 115%; font-size: 18px; letter-spacing: -0.01em; margin-bottom: clamp(40px, 7vw, 64px); }
+
+.brand span { color: var(--amber); }
+
+.hero-head { text-align: center; }
+
+.pill { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-2); border: 1px solid var(--line-dark); border-radius: 999px; padding: 7px 13px; margin-bottom: 22px; }
+
+h1 { font-weight: 900; font-stretch: 108%; font-size: clamp(36px, 5.4vw, 56px); line-height: 1.04; letter-spacing: -0.02em; }
+
+.sub { margin: 20px auto 0px; max-width: 720px; font-size: 20px; color: var(--on-dark); }
+
+.sub strong { color: var(--paper); }
+
+.check { max-width: 720px; margin: 40px auto 0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; }
+
+.check div { background: rgb(26, 26, 25); border: 1px solid var(--line-dark); border-radius: 12px; padding: 20px; text-align: left; }
+
+.check .n { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); }
+
+.check p { margin: 6px 0px 0px; font-size: 16px; line-height: 1.5; color: var(--on-dark); }
+
+.check strong { color: var(--paper); }
+
+.coming { padding: 64px 0px; }
+
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+
+h2 { font-weight: 900; font-stretch: 108%; font-size: clamp(28px, 4vw, 40px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 28px; }
+
+.list { margin: 0px; padding: 0px; list-style: none; }
+
+.list li { display: flex; gap: 16px; padding: 18px 0px; border-top: 1px solid var(--line); font-size: 18px; }
+
+.list li:last-child { border-bottom: 1px solid var(--line); }
+
+.list li::before { content: ""; flex: 0 0 auto; width: 10px; height: 10px; margin-top: 10px; background: var(--amber); border-radius: 2px; }
+
+.note { margin: 28px 0px 0px; font-size: 17px; color: var(--text-2); }
+
+.sign { display: flex; align-items: center; gap: 20px; margin-top: 40px; padding: 24px 28px; background: var(--ink); color: var(--paper); border-radius: 16px; }
+
+.sign img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 30%; flex: 0 0 auto; border: 2px solid var(--amber); }
+
+.sign p { margin: 0px; font-size: 17px; color: var(--on-dark); }
+
+.sign strong { display: block; font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--paper); }
+
+.foot { text-align: center; font-size: 14px; color: var(--muted); padding: 0px 24px 40px; }
+
+@media (max-width: 560px) {
+  .pill { font-size: 11px; letter-spacing: 0.04em; }
+  .sign { padding: 20px; }
+}
+
+.pitch > p { margin: 0 0 18px; font-size: 18px; color: var(--text-2); }
+.pitch > p strong { color: var(--ink); }
+.bul { margin: -4px 0 20px; padding: 0; list-style: none; }
+.bul li { position: relative; padding: 6px 0 6px 28px; font-size: 18px; color: var(--text-2); }
+.bul li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 10px; height: 10px; background: var(--amber); border-radius: 2px; }
+.pitch > p strong.swoosh, .swoosh { font-weight: 800; color: var(--ink); background: linear-gradient(transparent 58%, var(--amber) 58%, var(--amber) 92%, transparent 92%); padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pitch > .note { margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 8px; background: var(--amber); color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 900; font-size: 20px; padding: 18px 28px; border-radius: 10px; min-height: 58px; box-shadow: 0 10px 30px rgba(255,176,32,.25); }
+.btn svg { flex: 0 0 auto; }
+.btn:hover { filter: brightness(1.06); }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 560px) { .btn { display: flex; width: 100%; font-size: 18px; padding: 16px 18px; text-align: center; } }
+
+</style>
+<script src="https://cdn.usefathom.com/script.js" data-site="JLCURLWB" data-included-domains="grokforclosers.com,www.grokforclosers.com" defer></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="brand">THE <span>1%</span> CLOSER</div>
+    <div class="hero-head">
+      <div class="pill">&#127881; You're in!</div>
+      <h1>Welcome to <span class="amber">The 1% Closer.</span></h1>
+      <p class="sub">Hey, welcome in &#128588; <strong>You're officially signed up.</strong> Your first email (Day 0) is on its way to your inbox right now.</p>
+    </div>
+    <div class="check">
+      <div><span class="n">Step 1</span><p><strong>Give it a minute or two</strong> to land in your inbox.</p></div>
+      <div><span class="n">Step 2</span><p>Don't see it? <strong>Check Promotions or Spam.</strong></p></div>
+      <div><span class="n">Step 3</span><p><strong>Drag it to your main inbox</strong> so the rest of the course lands there too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="coming">
+  <div class="wrap pitch">
+    <div class="eyebrow">While you wait for your first lesson...</div>
+    <h2>Curious How Else You Can Use AI To Close More Deals?</h2>
+    <p>The follow-up emails and AI prompts you're about to get are <strong class="swoosh">just one part</strong> of the sales system I used to become the #1 closer on my team.</p>
+    <p>Over the past few years, I've developed a system to:</p>
+    <ul class="bul">
+      <li>Close deals over email</li>
+      <li>Get more prospects to show up to sales calls</li>
+      <li>Generate more commissions from the leads already sitting in my CRM</li>
+    </ul>
+    <p>I've since turned those systems into a <strong class="swoosh">team of AI bots</strong> that help me work my pipeline every day.</p>
+    <p>And I created a 2-week live bootcamp called <strong>Grok for Closers</strong> to help other high-ticket closers put those same systems to work in their own sales roles.</p>
+    <p>You get my AI bots, my prompts, my email templates, and my sales playbooks, plus my help getting everything up and running.</p>
+    <p>If you're curious, you can check out the bootcamp below.</p>
+    <a class="btn" id="ty-cta" href="https://grokforclosers.com/"><span>Click Here To Check out Grok For Closers</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="note">Either way, I'm excited to share my follow-up system with you over the next 5 days.</p>
+    <div class="sign">
+      <img src="assets/tristan.jpg" alt="Tristan Workman" width="72" height="72">
+      <p>Talk soon,<strong>Tristan</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">&copy; <span id="yr">2026</span> The 1% Closer &middot; Tristan Workman</footer>
+
+<script>
+(function () {
+  function track(n) { try { if (window.fathom && window.fathom.trackEvent) window.fathom.trackEvent(n); } catch (e) {} }
+  window.addEventListener('load', function () { track('1% Closer thank-you page'); });
+  var b = document.getElementById('ty-cta');
+  if (b) b.addEventListener('click', function () { track('1% Closer thank-you: Learn more click'); });
+  var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
