@@ -90,6 +90,17 @@ a{color:inherit}
 @media (max-width:599px){.hero .hero-h1{font-size:min(8.4vw,38px)}.hero-h1 .sub{white-space:normal}.hero-h1 .h1l{display:block}}
 @media (max-width:899px){.hero-a,.hero-b{align-items:center;text-align:center;margin-inline:auto}.hero-a>*{align-self:center!important}.hero-guar{justify-content:center;text-align:left}.hero-b>#waitlist-hero,.hero-b .signup,.hero-b .note,.hero-b .hero-note{width:100%;align-self:stretch}}
 @media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:48px;row-gap:28px}.hero-a{grid-column:1;grid-row:1;align-self:end}.hero-img{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:54px}.hero-b{grid-column:1;grid-row:2;align-self:start}}
+/* ---------- closed-enrollment popup ---------- */
+.pop-bg{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.66)}
+.pop-bg.on{display:flex}
+.pop-card{position:relative;width:100%;max-width:520px;background:#1B1B1A;color:var(--paper);border:1px solid rgba(255,176,32,.55);border-radius:20px;padding:clamp(34px,5vw,48px) clamp(22px,4.5vw,40px) clamp(24px,4vw,36px);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.pop-eyebrow{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:0 0 14px;padding:0 30px}
+.pop-card p.pop-body{margin:0 0 24px;font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:var(--on-dark)}
+.pop-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--amber);color:var(--ink);border:0;cursor:pointer;font-family:var(--display);font-weight:900;font-size:20px;padding:18px 24px;border-radius:10px;min-height:60px;box-shadow:0 10px 30px rgba(255,176,32,.25)}
+.pop-cta:hover{filter:brightness(1.06)}
+.pop-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#B9B9B4;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pop-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:no-preference){.pop-bg.on{animation:popfade .2s ease-out}.pop-bg.on .pop-card{animation:popup .25s ease-out}@keyframes popfade{from{opacity:0}to{opacity:1}}@keyframes popup{from{transform:translateY(14px) scale(.98)}to{transform:none}}}
 /* ---------- shared ---------- */
 .eyebrow{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A5A00;margin-bottom:12px}
 h2{font-weight:900;font-stretch:108%;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
@@ -447,6 +458,51 @@ window.addEventListener('load', function () {
 </script>
 <script>
 (function(){var b=document.getElementById('tb-join');if(!b)return;b.addEventListener('click',function(e){e.preventDefault();var f=document.getElementById('wl-hero-email');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{f.focus({preventScroll:true})}catch(x){f.focus()}},450)}try{if(window.fathom&&window.fathom.trackEvent)window.fathom.trackEvent('Waitlist header CTA click')}catch(x){}})})();
+</script>
+<div class="pop-bg" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-h" hidden>
+  <div class="pop-card">
+    <button type="button" class="pop-x" id="pop-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 class="pop-eyebrow" id="pop-h">Enrollment is currently closed</h2>
+    <p class="pop-body">Join the waitlist to be the first to know when enrollment reopens and learn how to build your own team of AI sales bots.</p>
+    <button type="button" class="pop-cta" id="pop-cta">Join The Waitlist <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+<script>
+(function () {
+  var pop = document.getElementById('pop'); if (!pop) return;
+  function track(n) { try { if (window.fathom && window.fathom.trackEvent) window.fathom.trackEvent(n); } catch (e) {} }
+  var lastFocus = null;
+  function open() {
+    try { if (sessionStorage.getItem('gfc_pop_seen')) return; sessionStorage.setItem('gfc_pop_seen', '1'); } catch (e) {}
+    lastFocus = document.activeElement;
+    pop.hidden = false; pop.classList.add('on');
+    document.getElementById('pop-cta').focus();
+    track('Waitlist popup: shown');
+  }
+  function close(why) {
+    pop.classList.remove('on'); pop.hidden = true;
+    if (why === 'dismiss') { track('Waitlist popup: dismissed'); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+  }
+  document.getElementById('pop-x').addEventListener('click', function () { close('dismiss'); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) close('dismiss'); });
+  document.addEventListener('keydown', function (e) {
+    if (pop.hidden) return;
+    if (e.key === 'Escape') close('dismiss');
+    if (e.key === 'Tab') { var f = pop.querySelectorAll('button'); var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  document.getElementById('pop-cta').addEventListener('click', function () {
+    track('Waitlist popup: CTA click'); close('cta');
+    var f = document.getElementById('wl-hero-email');
+    if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (x) { f.focus(); } }, 450); }
+  });
+  /* shows after 1.5 seconds, or sooner if the visitor starts scrolling */
+  var fired = false, timer = setTimeout(go, 1500);
+  function go() { if (fired) return; fired = true; clearTimeout(timer); window.removeEventListener('scroll', onScroll); open(); }
+  function onScroll() { if ((window.pageYOffset || document.documentElement.scrollTop) > 60) go(); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
 </script>
 </body>
 </html>
